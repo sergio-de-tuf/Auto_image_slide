@@ -1,0 +1,106 @@
+/* Импорт шрифта Exo 2 с различными начертаниями из Google Fonts */
+@import url(https://fonts.googleapis.com/css?family=Exo+2:100,200,300,regular,500,600,700,800,900,100italic,200italic,300italic,italic,500italic,600italic,700italic,800italic,900italic);
+
+/* Сброс стандартных отступов и установка box-sizing для всех элементов */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Основные стили для body */
+body {
+  color: whitesmoke; /* Цвет текста */
+  overflow: hidden; /* Скрытие полос прокрутки */
+  font-family: 'Exo 2', sans-serif; /* Основной шрифт */
+}
+
+/* Основной контейнер */
+.container {
+  position: relative; /* Относительное позиционирование для дочерних элементов */
+  width: 100%; /* Полная ширина */
+  height: 100vh; /* Полная высота viewport */
+  background-color: black; /* Фоновый цвет */
+  z-index: -10; /* Отправка контейнера на задний план */
+}
+
+/* Стили для элементов с фоновыми изображениями */
+.item {
+  position: absolute; /* Абсолютное позиционирование */
+  width: 100%; /* Полная ширина */
+  height: 100%; /* Полная высота */
+  background-size: cover; /* Масштабирование фона с сохранением пропорций */
+  background-position: 100% 100%; /* Позиционирование фона */
+  animation: move 30s infinite; /* Анимация смены изображений */
+  opacity: 0; /* Начальная прозрачность */
+}
+
+/* Установка фоновых изображений для каждого элемента с задержкой анимации */
+.item:nth-child(1) {
+  background-image: url(./images/oboi-linuks-1.jpg);
+}
+
+.item:nth-child(2) {
+  background-image: url(./images/oboi-3.jpg);
+  animation-delay: 5s; /* Задержка начала анимации */
+}
+
+.item:nth-child(3) {
+  background-image: url(./images/linuks-4.jpg);
+  animation-delay: 10s;
+}
+
+.item:nth-child(4) {
+  background-image: url(./images/code07.jpg);
+  animation-delay: 15s;
+}
+
+.item:nth-child(5) {
+  background-image: url(./images/code06.jpg);
+  animation-delay: 20s;
+}
+
+.item:nth-child(6) {
+  background-image: url(./images/arch-linux-4.png);
+  animation-delay: 25s;
+}
+
+/* Анимация смены фоновых изображений */
+@keyframes move {
+  10% {
+    opacity: 1; /* Появление изображения */
+  }
+  20% {
+    opacity: 1; /* Сохранение видимости */
+  }
+  30% {
+    opacity: 0; /* Исчезновение изображения */
+  }
+  50% {
+    transform: scale(1.2); /* Увеличение изображения */
+  }
+}
+
+/* Стили для текстового блока */
+.text {
+  position: absolute; /* Абсолютное позиционирование */
+  top: 80%; /* Позиционирование по вертикали */
+  left: 50%; /* Позиционирование по горизонтали */
+  transform: translate(-50%, -50%); /* Центрирование блока */
+  text-align: center; /* Выравнивание текста по центру */
+}
+
+/* Стили для заголовка */
+h2 {
+  font-size: 5em; /* Размер шрифта */
+  margin-bottom: 30px; /* Отступ снизу */
+  font-weight: 800; /* Жирность шрифта */
+}
+
+/* Стили для параграфа */
+p {
+  font-size: 2em; /* Размер шрифта */
+  color: lightseagreen; /* Цвет текста */
+  font-style: italic; /* Курсивное начертание */
+  font-weight: 600; /* Жирность шрифта */
+}
